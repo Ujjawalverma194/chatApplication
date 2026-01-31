@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a New Chat</title>
+    <style>
+        body{
+            align-items: center;
+            margin: 10px 300px;
+            background-color: rgba(0, 0, 0, 0.365);
+        }
+        form{
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background-color: lightgrey;
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 250px;
+        }
+        form input{
+            padding: 5px;
+            border-radius: 10px;
+        }
+        form button{
+            background-color: green;
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <form  method="POST" action="/chats">
+        <label for="">From:</label>
+        <input type="text" name="from">
+        <label for="">To:</label>
+        <input type="text" name="To">
+        <label for="">Message</label>
+        <input type="text" name="msg" placeholder="Enter Your Message">
+        <button type="submit">Send Message</button>
+    </form>
+</body>
+</html>

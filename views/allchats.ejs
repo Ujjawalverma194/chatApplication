@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All chats</title>
+
+    <style>
+      body {
+        margin: 30px;
+      }
+      .chat {
+        background-color: rgba(109, 175, 175, 0.215);
+        padding: 20px;
+        border-radius: 10px;
+        width: 20vw;
+        margin-bottom: 10px;
+        /* display: inline-block; */
+      }
+      .msg {
+        background-color: dodgerblue;
+        padding: 15px 15px;
+        font-style: italic;
+        border-radius: 8px;
+        font-weight: 800;
+        display: flex;
+        justify-content: space-between;
+      }
+      button {
+        border: none;
+        background-color: cornflowerblue;
+        padding: 10px;
+        border-radius: 5px;
+      }
+
+      .all-chats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>All Chats!</h1>
+    <form method="GET" action="/chats/new">
+      <button type="submit"><i class="fa-solid fa-plus"></i> New Chat</button>
+    </form>
+    <br />
+    <div class="all-chats">
+      <% for( let i = 0; i < allchats.length; i++ ) { %>
+      <div class="chat">
+        <p>&#128228;<b>From:</b><i><%= allchats[i].from %></i></p>
+        <div class="msg">
+          <%= allchats[i].Msg%>
+          <div>&#10004;&#10004;</div>
+          <form method="get" action="/chats/<%= allchats[i]._id %>/edit">
+            <button type="submit">&#9999;Edit chat</button>
+          </form>
+        </div>
+        <p>&#9989; <b>Recieved By:</b><i><%= allchats[i].To %></i></p>
+        <hr />
+        <p>&#128339; <%= allchats[i].Created_at.toString().split(" ")[4] %></p>
+        <p>
+          &#128197; <%= allchats[i].Created_at ?
+          allchats[i].Created_at.toString().split(" ").slice(0,4).join(" ") : ""  %>
+        </p>
+        <p>
+         Updated At: <%= allchats[i].Updated_at ?
+          allchats[i].Updated_at.toString().split(" ").slice(0,4).join(" ") : ""  %> at <%= allchats[i].Updated_at.toString().split(" ")[4] %>
+        </p>
+        <form method="POST" action="/chats/<%= allchats[i]._id %>?_method=DELETE">
+        <button onclick=" return confirm('Do You want to Delete this Chat')">Delete Chat</button>
+      </form>
+      <form method="get" action="/chats/<%= allchats[i]._id %>">
+        <button>View Chat</button>
+      </form>
+      </div>
+
+      <% } %>
+      
+    </div>
+  </body>
+</html>
